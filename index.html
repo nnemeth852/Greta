@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greta Thunberg: A Voice for the Planet - Interactive Teaching Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .checklist-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #34495e;
+            margin: 30px 0 15px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin: 15px 0 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .intro {
+            font-size: 1.2rem;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 30px;
+        }
+
+        .highlight-structure {
+            background-color: #fff3cd;
+            border-bottom: 2px solid #ffc107;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .highlight-research {
+            background-color: #d1ecf1;
+            border-bottom: 2px solid #17a2b8;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .highlight-lead {
+            background-color: #f8d7da;
+            border-bottom: 2px solid #dc3545;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .highlight-transitions {
+            background-color: #d4edda;
+            border-bottom: 2px solid #28a745;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .highlight-ending {
+            background-color: #cce5ff;
+            border-bottom: 2px solid #007bff;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .highlight-organization {
+            background-color: #e0d4f0;
+            border-bottom: 2px solid #6f42c1;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .highlight-elaboration {
+            background-color: #fde2e4;
+            border-bottom: 2px solid #e83e8c;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .highlight-craft {
+            background-color: #fff5cc;
+            border-bottom: 2px solid #ffd700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .highlight-vocabulary {
+            background-color: #d5e8d4;
+            border-bottom: 2px solid #82b366;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .highlight:hover {
+            opacity: 0.8;
+            transform: translateY(-1px);
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 1000;
+            max-width: 400px;
+            display: none;
+            border-top: 4px solid #3498db;
+        }
+
+        .popup.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -60%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .popup h4 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            padding-right: 30px;
+        }
+
+        .popup p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .popup .criteria {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            border-left: 3px solid #3498db;
+        }
+
+        .popup .criteria strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+        }
+
+        .popup-close:hover {
+            color: #333;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .checklist-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            background-color: #f8f9fa;
+            border-left: 3px solid;
+            transition: transform 0.2s;
+        }
+
+        .checklist-item:hover {
+            transform: translateX(5px);
+        }
+
+        .checklist-item.structure { border-left-color: #ffc107; }
+        .checklist-item.research { border-left-color: #17a2b8; }
+        .checklist-item.lead { border-left-color: #dc3545; }
+        .checklist-item.transitions { border-left-color: #28a745; }
+        .checklist-item.ending { border-left-color: #007bff; }
+        .checklist-item.organization { border-left-color: #6f42c1; }
+        .checklist-item.elaboration { border-left-color: #e83e8c; }
+        .checklist-item.craft { border-left-color: #ffd700; }
+        .checklist-item.vocabulary { border-left-color: #82b366; }
+
+        .checklist-item h5 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .checklist-item p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .checklist-item .examples {
+            font-size: 0.8rem;
+            color: #999;
+            font-style: italic;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .glossary {
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .glossary table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .glossary td {
+            padding: 10px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .glossary td:first-child {
+            font-weight: bold;
+            width: 30%;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <h1>GRETA THUNBERG: A VOICE FOR THE PLANET</h1>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">(Adapted from kids.britannica.com and natgeokids.com 2026)</p>
+            
+            <div class="legend">
+                <div class="legend-item"><span class="legend-color highlight-structure"></span> Structure</div>
+                <div class="legend-item"><span class="legend-color highlight-research"></span> Research</div>
+                <div class="legend-item"><span class="legend-color highlight-lead"></span> Lead/Hook</div>
+                <div class="legend-item"><span class="legend-color highlight-transitions"></span> Transitions</div>
+                <div class="legend-item"><span class="legend-color highlight-ending"></span> Ending</div>
+                <div class="legend-item"><span class="legend-color highlight-organization"></span> Organization</div>
+                <div class="legend-item"><span class="legend-color highlight-elaboration"></span> Elaboration</div>
+                <div class="legend-item"><span class="legend-color highlight-craft"></span> Craft</div>
+                <div class="legend-item"><span class="legend-color highlight-vocabulary"></span> Vocabulary</div>
+            </div>
+
+            <div class="intro">
+                <span class="highlight-lead" data-checklist="lead" data-example="1">Have you ever felt so strongly about something that you simply had to speak up? Imagine being just fifteen years old and deciding to challenge the most powerful leaders in the world.</span> This is the remarkable story of Greta Thunberg, a young Swedish activist who turned one small act of protest into a global movement for climate change. <span class="highlight-lead" data-checklist="lead" data-example="2">From sitting alone on a pavement to inspiring millions, Greta's journey will teach you about courage, determination, and the power of believing that no one is too small to make a difference.</span>
+            </div>
+
+            <h2>EARLY LIFE</h2>
+            <p><span class="highlight-research" data-checklist="research" data-example="1">Greta Thunberg was born on 3rd January 2003 in Stockholm, the capital city of Sweden.</span> She grew up with her parents and her younger sister, Beata. When Greta was about eight years old, her teacher showed the class videos about climate change. From this she learned about how the Earth's temperature is rising because of pollution and the burning of fossil fuels. <span class="highlight-elaboration" data-checklist="elaboration" data-example="1">While many of her classmates were able to move on with their day, Greta could not stop thinking about what she had seen. Images of plastic polluting the oceans and polar bears struggling to survive stayed in her mind long after the lesson ended.</span></p>
+            
+            <p><span class="highlight-craft" data-checklist="craft" data-example="1">During her childhood, Greta was diagnosed with Asperger syndrome, which is a form of autism. This is a neurodevelopmental condition that affects how a person communicates and experiences the world around them.</span> <span class="highlight-vocabulary" data-checklist="vocabulary" data-example="1">However, Greta does not see her autism as a weakness. In fact, she calls it her "superpower"</span> because it helps her focus deeply on what matters most to her. <span class="highlight-transitions" data-checklist="transitions" data-example="1">As a result of</span> her growing concern for the planet, Greta became a vegan and refused to travel by aeroplane because planes produce large amounts of the gases that contribute to climate change.</p>
+
+            <h2>TAKING ACTION: THE SCHOOL STRIKE</h2>
+            <p><span class="highlight-vocabulary" data-checklist="vocabulary" data-example="2">By age eleven, Greta passionately advocated for the environment, but felt personal changes were insufficient. An advocate is someone who speaks up and takes action to support a cause they believe in.</span> In August 2018, she began a solo school strike outside the Swedish parliament with a sign: 'School Strike for Climate'. <span class="highlight-structure" data-checklist="structure" data-example="1">Initially alone, she was soon joined by others—first one, then hundreds, then thousands.</span> <span class="highlight-transitions" data-checklist="transitions" data-example="2">After the elections,</span> she continued striking every Friday, inspiring the global #FridaysForFuture movement. Her quiet, solitary protest ignited a movement spanning continents.</p>
+
+            <h2>CHALLENGES AND OBSTACLES</h2>
+            <p><span class="highlight-craft" data-checklist="craft" data-example="2">Greta Thunberg's activism began with a difficult personal struggle: she became so distressed by climate change that she temporarily stopped speaking.</span> Navigating the world with Asperger syndrome made this period, and her subsequent role as a young autistic activist on the global stage, especially challenging. She faced immense pressure, with some politicians and public figures criticizing her and unfairly focusing on her neurodiversity. <span class="highlight-structure" data-checklist="structure" data-example="2">Despite this, Greta showed remarkable resilience, remaining calm, determined, and always supporting her arguments with facts and science.</span> She once told world leaders, <span class="highlight-elaboration" data-checklist="elaboration" data-example="2">"We can't just continue living as if there was no tomorrow, because there is a tomorrow."</span> As she grew, her protest actions sometimes resulted in legal conflict, such as being charged in 2023 for disobeying a police order during a climate protest in Malmö, Sweden. These experiences showed that standing up for one's beliefs can sometimes come with difficult consequences, but Greta was willing to accept them.</p>
+
+            <h2>ACHIEVEMENTS AND RECOGNITION</h2>
+            <p><span class="highlight-research" data-checklist="research" data-example="2">In August 2019, she travelled from Plymouth in the United Kingdom to New York City aboard a wind and solar-powered sailing boat. The journey took fifteen days!</span> She made this extraordinary trip to address the United Nations Climate Action Summit, where she delivered one of her most powerful speeches. Looking directly at the world leaders in the room, she declared, <span class="highlight-elaboration" data-checklist="elaboration" data-example="3">"You have stolen my dreams and my childhood with your empty words."</span> It was a moment that people around the globe would never forget.</p>
+
+            <p><span class="highlight-organization" data-checklist="organization" data-example="1">As a result of her efforts, Greta received many notable awards and honours:</span></p>
+            <ul>
+                <li><span class="highlight-research" data-checklist="research" data-example="3">2019: Named Time magazine's Person of the Year (the youngest individual ever to receive this title).</span></li>
+                <li>2019: Awarded Amnesty International's Ambassador of Conscience Award.</li>
+                <li>2019 to 2023: Nominated for the Nobel Peace Prize every single year.</li>
+                <li>2019: Her speeches were collected and published in a book called No One Is Too Small to Make a Difference.</li>
+            </ul>
+
+            <p><span class="highlight-transitions" data-checklist="transitions" data-example="3">After years of</span> balancing activism with her studies, Greta graduated from high school in June 2023 and later began a degree at Stockholm University, showing the world that she could fight for the planet and pursue her education at the same time.</p>
+
+            <h2>LEGACY AND IMPACT</h2>
+            <p><span class="highlight-organization" data-checklist="organization" data-example="2">Greta Thunberg's impact on the world has been truly extraordinary.</span> <span class="highlight-research" data-checklist="research" data-example="4">In March 2019, inspired by her strike, climate campaigners organised the first Global Strike for Climate. Over 1.6 million people from 125 countries took part.</span> Later that September, millions more marched in climate strikes across more than 160 countries, on all seven continents. She proved that age is no barrier to making a difference, and she inspired an entire generation of young people to use their voices.</p>
+
+            <p><span class="highlight-ending" data-checklist="ending" data-example="1">Greta Thunberg's story reminds us that change does not always begin with the loudest voice in the room. Sometimes it begins with a quiet act of courage. From a single school strike to a global movement involving millions, Greta showed the world that bravery, determination, and a deep belief in what is right can create real change.</span> <span class="highlight-ending" data-checklist="ending" data-example="2">Whether it is recycling, conserving energy, or simply learning more about our planet, her story teaches us that every action matters, and that no one is ever too young, or too small, to make a difference.</span></p>
+
+            <div class="glossary">
+                <h3>GLOSSARY</h3>
+                <table>
+                    <tr><td>Advocate</td><td>A person who speaks up and takes action to support a cause or idea they believe in.</td></tr>
+                    <tr><td>Resilience</td><td>The ability to recover from difficulties and keep going, even when things are tough.</td></tr>
+                    <tr><td>Neurodevelopmental</td><td>Relating to how the brain grows and develops, which can affect how a person thinks, learns, and communicates.</td></tr>
+                    <tr><td>Vegan</td><td>A person who does not eat or use any animal products, including meat, dairy, and eggs.</td></tr>
+                    <tr><td>Fossil fuels</td><td>Natural fuels such as coal, oil, and gas, formed over millions of years, which release harmful gases when burned.</td></tr>
+                    <tr><td>Activism</td><td>The act of campaigning or taking action to bring about change in society or politics.</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="checklist-sidebar">
+            <h3 style="margin-top: 0;">Writing Checklist</h3>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">Click on highlighted text to see which criteria it matches</p>
+            
+            <div class="checklist-item structure">
+                <h5>📋 Structure</h5>
+                <p>Taught the reader about a person by including facts, details, quotes, and ideas</p>
+                <div class="examples">Examples: "Initially alone, she was soon joined by others..." / "Despite this, Greta showed remarkable resilience..."</div>
+            </div>
+
+            <div class="checklist-item research">
+                <h5>🔍 Research</h5>
+                <p>Gathered information from a variety of trustworthy sources</p>
+                <div class="examples">Examples: Birth date/location, boat journey details, Time magazine award</div>
+            </div>
+
+            <div class="checklist-item lead">
+                <h5>🎣 Lead/Hook</h5>
+                <p>Hooked readers and introduced what they would learn</p>
+                <div class="examples">Examples: Opening questions, "From sitting alone..."</div>
+            </div>
+
+            <div class="checklist-item transitions">
+                <h5>🔄 Transitions</h5>
+                <p>Connected information using transition words and phrases</p>
+                <div class="examples">Examples: "As a result of", "After the elections", "After years of"</div>
+            </div>
+
+            <div class="checklist-item ending">
+                <h5>🎯 Ending</h5>
+                <p>Summarised key points and left reader with final thought</p>
+                <div class="examples">Examples: Final paragraph about legacy, call to action</div>
+            </div>
+
+            <div class="checklist-item organization">
+                <h5>📑 Organization</h5>
+                <p>Grouped information into sections with focused paragraphs</p>
+                <div class="examples">Examples: Clear sections with headings, bulleted list of awards</div>
+            </div>
+
+            <div class="checklist-item elaboration">
+                <h5>✏️ Elaboration</h5>
+                <p>Taught interesting and important things with added detail</p>
+                <div class="examples">Examples: Sensory details about pollution, powerful quotes</div>
+            </div>
+
+            <div class="checklist-item craft">
+                <h5>🎨 Craft</h5>
+                <p>Included different kinds of facts and made careful choices</p>
+                <div class="examples">Examples: Problem/solution structure, cause/effect relationships</div>
+            </div>
+
+            <div class="checklist-item vocabulary">
+                <h5>📚 Vocabulary</h5>
+                <p>Used specific vocabulary and repeated key words</p>
+                <div class="examples">Examples: "advocate", "superpower", glossary terms</div>
+            </div>
+
+            <div style="margin-top: 20px; padding: 15px; background: #e8f4f8; border-radius: 6px;">
+                <p style="font-size: 0.9rem; margin-bottom: 5px;"><strong>💡 Tip:</strong></p>
+                <p style="font-size: 0.85rem;">Each checklist item has 2-4 examples highlighted in the text. Click any highlighted section to see which writing skill it demonstrates!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup for checklist details -->
+    <div class="popup" id="popup">
+        <button class="popup-close" onclick="closePopup()">×</button>
+        <h4 id="popup-title"></h4>
+        <p id="popup-description"></p>
+        <div class="criteria" id="popup-criteria"></div>
+    </div>
+    <div class="overlay" id="overlay" onclick="closePopup()"></div>
+
+    <div class="footer">
+        <p>Interactive Teaching Tool - Click on highlighted text to see writing checklist connections</p>
+    </div>
+
+    <script>
+        // Checklist data
+        const checklistData = {
+            'structure': {
+                title: 'Structure',
+                description: 'I taught the reader about a person by including facts, details, quotes, and ideas in my writing.',
+                examples: [
+                    'Shows progression from alone to thousands joining',
+                    'Demonstrates cause and effect in challenges faced'
+                ]
+            },
+            'research': {
+                title: 'Research',
+                description: 'I gathered my information from a variety of trustworthy sources.',
+                examples: [
+                    'Specific dates and locations',
+                    'Precise journey details and duration',
+                    'Accurate award information'
+                ]
+            },
+            'lead': {
+                title: 'Lead/Hook',
+                description: 'I hooked in my readers and let them know that I would teach them different things about a person.',
+                examples: [
+                    'Engages reader with rhetorical questions',
+                    'Creates intrigue about a young activist'
+                ]
+            },
+            'transitions': {
+                title: 'Transitions',
+                description: 'I connected different pieces of information, using transition words and phrases.',
+                examples: [
+                    '"As a result of" shows cause and effect',
+                    '"After the elections" shows time progression',
+                    '"After years of" shows passage of time'
+                ]
+            },
+            'ending': {
+                title: 'Ending',
+                description: 'I concluded my writing by summarising the key points and leaving my reader with a final thought.',
+                examples: [
+                    'Summarises the key message about change',
+                    'Provides a call to action for readers'
+                ]
+            },
+            'organization': {
+                title: 'Organization',
+                description: 'I grouped information into sections and wrote in focused paragraphs.',
+                examples: [
+                    'Clear sections with descriptive headings',
+                    'Bulleted list for awards and recognition'
+                ]
+            },
+            'elaboration': {
+                title: 'Elaboration',
+                description: 'I taught my readers interesting and important things about the person.',
+                examples: [
+                    'Vivid details about pollution impact',
+                    'Powerful direct quotes',
+                    'Emotional connection to content'
+                ]
+            },
+            'craft': {
+                title: 'Craft',
+                description: 'I included different kinds of facts and details, such as numbers, dates, names, examples, and quotes.',
+                examples: [
+                    'Explains complex terms simply',
+                    'Uses problem/solution structure'
+                ]
+            },
+            'vocabulary': {
+                title: 'Vocabulary',
+                description: 'I used specific vocabulary and repeated key words throughout my biography.',
+                examples: [
+                    'Uses and defines "superpower"',
+                    'Defines key terms like "advocate"'
+                ]
+            }
+        };
+
+        // Add click handlers to all highlighted elements
+        document.querySelectorAll('[data-checklist]').forEach(element => {
+            element.classList.add('highlight');
+            element.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const checklist = this.dataset.checklist;
+                const exampleNum = this.dataset.example;
+                showPopup(checklist, exampleNum, this.textContent);
+            });
+        });
+
+        function showPopup(checklist, exampleNum, text) {
+            const data = checklistData[checklist];
+            if (!data) return;
+
+            document.getElementById('popup-title').textContent = data.title;
+            document.getElementById('popup-description').textContent = data.description;
+            
+            const exampleIndex = parseInt(exampleNum) - 1;
+            const exampleText = data.examples[exampleIndex] || data.examples[0];
+            
+            document.getElementById('popup-criteria').innerHTML = `
+                <strong>Selected text:</strong><br>
+                "${text.substring(0, 100)}${text.length > 100 ? '...' : ''}"<br><br>
+                <strong>Why this works:</strong><br>
+                This demonstrates "${data.title}" by: ${exampleText}
+            `;
+
+            document.getElementById('popup').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // Close popup with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePopup();
+            }
+        });
+    </script>
+</body>
+</html>
